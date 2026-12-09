@@ -1,0 +1,5 @@
+# Use on hosts without an NVIDIA GPU: docker compose -f compose.yaml -f compose.cpu.yaml up -d
+# Export falls back to libx264.
+services:
+  video-editor:
+    gpus: !reset []

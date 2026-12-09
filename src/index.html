@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Editor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🎬 Video Editor</div>
+    <button id="btnProjects" title="プロジェクトを開く / 新規作成">📁 プロジェクト</button>
+    <input id="projName" class="projname" spellcheck="false" placeholder="(プロジェクト未選択)">
+    <span id="saveState" class="savestate"></span>
+    <div class="spacer"></div>
+    <button id="btnUndo" title="元に戻す (Ctrl+Z)">↶</button>
+    <button id="btnRedo" title="やり直し (Ctrl+Shift+Z)">↷</button>
+    <button id="btnExport" class="primary" title="書き出し (MP4 / NVENC)">⬆ 書き出し</button>
+    <button id="btnSettings" title="接続設定">⚙</button>
+  </header>
+
+  <main id="workspace">
+    <section id="leftPanel" class="panel">
+      <nav class="tabs">
+        <button data-tab="script" class="active">字幕</button>
+        <button data-tab="bin">素材</button>
+        <button data-tab="export">書き出し</button>
+        <button data-tab="ai" title="AI と一緒に編集">🤖 AI<span id="aiBadge" class="aibadge hidden"></span></button>
+      </nav>
+      <div class="tabbody" id="tab-script"></div>
+      <div class="tabbody hidden" id="tab-bin"></div>
+      <div class="tabbody hidden" id="tab-export"></div>
+      <div class="tabbody hidden" id="tab-ai"></div>
+    </section>
+
+    <section id="monitorPanel" class="panel">
+      <div class="panelhead">プログラム <span id="monInfo" class="muted"></span>
+        <div class="spacer"></div>
+        <label class="small"><input type="checkbox" id="optHalf" checked> 低解像度プレビュー</label>
+        <label class="small"><input type="checkbox" id="optSafe"> セーフエリア</label>
+      </div>
+      <div id="monitorWrap"><canvas id="monitor" width="1920" height="1080"></canvas><div id="monitorOverlay"></div></div>
+      <div id="transport">
+        <button id="btnStart" title="先頭へ (Home)">⏮</button>
+        <button id="btnPrevF" title="1フレーム戻る (←)">◀|</button>
+        <button id="btnPlay" class="play" title="再生/停止 (Space)">▶</button>
+        <button id="btnNextF" title="1フレーム進む (→)">|▶</button>
+        <button id="btnEnd" title="末尾へ (End)">⏭</button>
+        <span id="timecode" class="tc">00:00:00:00</span>
+        <span class="muted">/</span>
+        <span id="durcode" class="tc muted">00:00:00:00</span>
+        <div class="spacer"></div>
+        <button id="btnIn" title="インをマーク (I)">⟦ I</button>
+        <button id="btnOut" title="アウトをマーク (O)">O ⟧</button>
+        <button id="btnClearIO" title="イン/アウトをクリア">✕</button>
+      </div>
+    </section>
+
+    <section id="inspector" class="panel">
+      <div class="panelhead">エフェクトコントロール</div>
+      <div id="inspBody" class="inspbody"><div class="muted pad">クリップを選択してください</div></div>
+    </section>
+  </main>
+
+  <section id="timelinePanel" class="panel">
+    <div id="tlToolbar">
+      <button data-tool="select" class="tool active" title="選択ツール (V)">↖</button>
+      <button data-tool="razor" class="tool" title="レーザーツール (C)">✂</button>
+      <button id="btnSplit" title="再生ヘッドで分割 (S)">分割</button>
+      <button id="btnMerge" title="選択した吹き出しを次のクリップと結合 (M)">結合</button>
+      <button id="btnDup" title="複製 (Ctrl+D)">複製</button>
+      <button id="btnDel" title="削除 (Delete)">削除</button>
+      <span class="sep"></span>
+      <label class="small"><input type="checkbox" id="optSnap" checked> スナップ</label>
+      <span class="sep"></span>
+      <button id="btnAddV" title="ビデオトラックを追加">＋V</button>
+      <button id="btnAddA" title="オーディオトラックを追加">＋A</button>
+      <div class="spacer"></div>
+      <span class="muted small">ズーム</span>
+      <input type="range" id="zoom" min="5" max="600" value="40">
+      <button id="btnFit" title="全体表示 (\)">⇔</button>
+    </div>
+    <div id="timeline">
+      <div id="tlHeaders"><div class="rulerpad"></div><div id="trackHeaders"></div></div>
+      <div id="tlScroll">
+        <div id="tlInner">
+          <canvas id="ruler" height="26"></canvas>
+          <div id="tracks"></div>
+          <div id="ioRange"></div>
+          <div id="playhead"><div class="phhead"></div></div>
+          <div id="snapLine"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modalbox" id="modalBox"></div></div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

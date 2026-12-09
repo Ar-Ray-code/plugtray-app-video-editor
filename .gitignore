@@ -1,0 +1,7 @@
+node_modules/
+dist/
+server/node_modules/
+server/data/
+server/app/
+server/.env
+server/compose.override.yaml

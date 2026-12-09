@@ -1,0 +1,9 @@
+{
+  "name": "plugtray-app-video-editor-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": { "start": "node src/server.mjs" },
+  "dependencies": { "@napi-rs/canvas": "^0.1.80" }
+}

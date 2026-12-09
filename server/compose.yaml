@@ -1,0 +1,19 @@
+# Render backend. Settings come from environment variables (or a .env file next to this file):
+#   VIDEO_EDITOR_BIND   address:port to publish on        (default 127.0.0.1:8240)
+#   VIDEO_EDITOR_UID    uid:gid that owns ./data           (default 1000:1000)
+#   ARRAY_CHAT_URL      optional conversation-log server for importing (empty = import disabled)
+# Machine-specific additions (extra_hosts, etc.) belong in compose.override.yaml, which is not tracked.
+services:
+  video-editor:
+    build: .
+    image: local/plugtray-video-editor:latest
+    restart: unless-stopped
+    user: "${VIDEO_EDITOR_UID:-1000:1000}"
+    gpus: all
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
+      ARRAY_CHAT_URL: ${ARRAY_CHAT_URL:-}
+    ports:
+      - "${VIDEO_EDITOR_BIND:-127.0.0.1:8240}:8240"
+    volumes:
+      - ./data:/data

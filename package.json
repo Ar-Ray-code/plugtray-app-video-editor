@@ -1,0 +1,12 @@
+{
+  "name": "plugtray-app-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node --check src/app.js && node --check server/public/renderer.js && node --check server/src/server.mjs && node --check server/src/project.mjs"
+  },
+  "license": "Apache-2.0",
+  "description": "Video editing plugin for PlugTray that you edit together with AI (frontend + render backend)"
+}

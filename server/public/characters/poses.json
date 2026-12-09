@@ -1,0 +1,75 @@
+[
+ {
+  "id": "surprised",
+  "file": "surprised.png",
+  "w": 493,
+  "h": 1394,
+  "srcX": 35,
+  "srcY": 75,
+  "anchorX": 247,
+  "faceCX": 237,
+  "closed": "surprised_closed.png",
+  "mouthBox": [
+   229,
+   251,
+   246,
+   268
+  ]
+ },
+ {
+  "id": "smile",
+  "file": "smile.png",
+  "w": 495,
+  "h": 1394,
+  "srcX": 566,
+  "srcY": 75,
+  "anchorX": 247,
+  "faceCX": 246,
+  "open": "smile_open.png"
+ },
+ {
+  "id": "talk",
+  "file": "talk.png",
+  "w": 558,
+  "h": 1394,
+  "srcX": 1062,
+  "srcY": 75,
+  "anchorX": 311,
+  "faceCX": 298,
+  "closed": "talk_closed.png",
+  "mouthBox": [
+   293,
+   247,
+   326,
+   269
+  ]
+ },
+ {
+  "id": "think",
+  "file": "think.png",
+  "w": 493,
+  "h": 1392,
+  "srcX": 1658,
+  "srcY": 77,
+  "anchorX": 247,
+  "faceCX": 242,
+  "open": "think_open.png"
+ },
+ {
+  "id": "wave",
+  "file": "wave.png",
+  "w": 493,
+  "h": 1395,
+  "srcX": 2193,
+  "srcY": 74,
+  "anchorX": 246,
+  "faceCX": 257,
+  "closed": "wave_closed.png",
+  "mouthBox": [
+   227,
+   247,
+   260,
+   269
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+{
+  "id": "video-editor",
+  "title": "Video Editor",
+  "version": "0.1.0",
+  "description": "Video editing plugin for PlugTray that you edit together with AI agents: timeline and layers in the browser, agent edits through the backend API, one renderer for preview and GPU (NVENC) export.",
+  "static": "dist",
+  "tags": ["Editor", "Multimedia"]
+}

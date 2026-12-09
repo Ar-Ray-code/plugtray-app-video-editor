@@ -1,0 +1,12 @@
+PlugTray app: Video Editor
+Copyright 2026 Ar-Ray-code and contributors
+
+Original source, documentation and build scripts are licensed under the
+Apache License, Version 2.0.
+
+Bundled third-party assets:
+- server/public/fonts/MPLUSRounded1c-*.ttf: M PLUS Rounded 1c,
+  Copyright The M+ FONTS Project Authors, SIL Open Font License 1.1
+  (server/public/fonts/OFL.txt).
+- server/public/characters/*.png, *.webp: character sprites cut out from the project
+  owner's character sheet (see tools/sprites/).
